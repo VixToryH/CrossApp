@@ -317,4 +317,23 @@ CROSSAPP_Integration__ApiKey=prod-secret-key-999 \
 dotnet run --project src/Cli -- export
 ```
 
+## HTTP API 
 
+Запуск API-сервера на зафіксованому порту `5080` (профіль `Development`):
+
+```bash
+dotnet run --project src/Api --urls http://localhost:5080
+
+* Документація OpenAPI: `http://localhost:5080/openapi/v1.json`
+* Інтерактивний інтерфейс Scalar UI: `http://localhost:5080/scalar/v1`
+
+### Приклади запитів (Windows PowerShell — `curl.exe`)
+
+```powershell
+curl.exe -i http://localhost:5080/api/books
+curl.exe -i -X POST http://localhost:5080/api/books -H "Content-Type: application/json" -d '{\"isbn\":\"978-0132350884\",\"title\":\"Clean Code\",\"isIssued\":false}'
+curl.exe -i -X PUT http://localhost:5080/api/books/B-1A2B3C -H "Content-Type: application/json" -d '{\"isbn\":\"978-0132350884\",\"title\":\"Clean Code (2nd Edition)\",\"isIssued\":true}'
+curl.exe -i -X DELETE http://localhost:5080/api/books/B-1A2B3C
+curl.exe -i -X POST http://localhost:5080/api/books -H "Content-Type: application/json" -d '{\"isbn\":\"\",\"title\":\"\",\"isIssued\":false}'
+
+dotnet test

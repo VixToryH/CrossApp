@@ -1,0 +1,61 @@
+﻿@baseUrl = http://localhost:5080
+
+GET {{baseUrl}}/health
+Accept: application/json
+
+###
+
+GET {{baseUrl}}/api/books
+Accept: application/json
+
+###
+
+GET {{baseUrl}}/api/books?search=Clean
+Accept: application/json
+
+###
+
+POST {{baseUrl}}/api/books
+Content-Type: application/json
+
+{
+  "isbn": "978-0132350884",
+  "title": "Clean Code",
+  "isIssued": false
+}
+
+###
+
+GET {{baseUrl}}/api/books/B-000000
+Accept: application/json
+
+###
+
+PUT {{baseUrl}}/api/books/B-000000
+Content-Type: application/json
+
+{
+  "isbn": "978-0132350884",
+  "title": "Clean Code (Updated Edition)",
+  "isIssued": true
+}
+
+###
+
+PUT {{baseUrl}}/api/books/B-000000
+Content-Type: application/json
+
+{
+  "isbn": "",
+  "title": "",
+  "isIssued": false
+}
+
+###
+
+DELETE {{baseUrl}}/api/books/B-000000
+
+###
+
+GET {{baseUrl}}/api/books/B-000000
+Accept: application/json
