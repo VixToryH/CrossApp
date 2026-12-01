@@ -337,3 +337,13 @@ curl.exe -i -X DELETE http://localhost:5080/api/books/B-1A2B3C
 curl.exe -i -X POST http://localhost:5080/api/books -H "Content-Type: application/json" -d '{\"isbn\":\"\",\"title\":\"\",\"isIssued\":false}'
 
 dotnet test
+
+
+* **Рядок підключення:** налаштовується у `src/Api/appsettings.json` за ключем `ConnectionStrings:AppDb` (за замовчуванням `Data Source=data/app.db`).
+* **Створити нову міграцію:**
+  `dotnet ef migrations add <MigrationName> --project src/Infrastructure --startup-project src/Api`
+* **Застосувати міграції до бази даних:**
+  `dotnet ef database update --project src/Infrastructure --startup-project src/Api`
+* **Скинути базу даних (видалити всі дані та таблиці):**
+  `dotnet ef database drop --force --project src/Infrastructure --startup-project src/Api`
+  Після цього виконати `dotnet ef database update ...` для чистого відтворення схеми.

@@ -1,0 +1,27 @@
+Post/Get
+{
+  "id": "B-EF6D43",
+  "isbn": "978-0132350884",
+  "title": "Clean Code",
+  "status": "Available",
+  "isIssued": false
+}
+
+
+Put
+{
+  "isbn": "978-0132350884",
+  "title": "Clean Code (2nd Edition)",
+  "isIssued": true
+}
+
+
+
+http://localhost:5080/scalar/v1
+
+
+2.Створити
+ '{"isbn":"978-0132350884","title":"Clean Code","isIssued":false}' | curl.exe -i -X POST http://localhost:5080/api/books -H "Content-Type: application/json" -d "@-"
+
+Копі
+curl.exe -i http://localhost:5080/api/books/B-XXXXXX

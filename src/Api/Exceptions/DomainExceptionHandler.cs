@@ -11,14 +11,14 @@ public sealed class DomainExceptionHandler : IExceptionHandler
         Exception exception,
         CancellationToken cancellationToken)
     {
-        if (exception is not DomainException domainException)
+        if (exception is not (DomainException or InvalidOperationException))
             return false;
 
         var problemDetails = new ProblemDetails
         {
             Status = StatusCodes.Status409Conflict,
             Title = "Конфлікт доменного правила",
-            Detail = domainException.Message,
+            Detail = exception.Message,
             Instance = httpContext.Request.Path
         };
 

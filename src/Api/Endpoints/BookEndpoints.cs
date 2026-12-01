@@ -85,5 +85,18 @@ public static class BookEndpoints
             store.Remove(id)
                 ? TypedResults.NoContent()
                 : TypedResults.NotFound());
+
+        group.MapPost("/{id}/issue", Results<Ok<BookResponseDto>, NotFound> (
+            string id,
+            ILibraryStore store) =>
+        {
+            if (store.GetById(id) is not { } book)
+                return TypedResults.NotFound();
+
+            book.Issue(); 
+            store.Update(book);
+
+            return TypedResults.Ok(BookResponseDto.FromDomain(book));
+        });
     }
 }
